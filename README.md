@@ -11,3 +11,5 @@
 2. **Core Project Artifacts (`/docs`):**
    - `docs/00_MISSION_AND_CHARTER.md` — Pedagogical rules, tone, and scope.
    - `docs/01_SESSION_LOG.md` — Running milestone and session handoff log.
+
+3. DELETE THIS LINE LATER
