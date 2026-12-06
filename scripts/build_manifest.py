@@ -29,7 +29,7 @@ def get_raw_base_url() -> str:
         else:
             return "https://githubusercontent.com/<USER>/<REPO>/main"
 
-        return "https://githubusercontent.com/" + repo_path + "/" + branch
+        return f"https://github.com/{repo_path}/blob/{branch}"
     except Exception:
         return "https://githubusercontent.com/<USER>/<REPO>/main"
 
