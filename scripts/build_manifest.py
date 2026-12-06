@@ -24,12 +24,12 @@ def get_raw_base_url() -> str:
 
         if remote.startswith("git@github.com:"):
             repo_path = remote.removeprefix("git@github.com:").removesuffix(".git")
-        elif "https://github.com" in remote:
-            repo_path = remote.split("https://github.com")[1].removesuffix(".git")
+        elif "github.com/" in remote:
+            repo_path = remote.split("github.com/")[1].removesuffix(".git")
         else:
             return "https://githubusercontent.com<USER>/<REPO>/main"
 
-        return f"https://githubusercontent.com{repo_path}/{branch}"
+        return "https://githubusercontent.com" + repo_path + "/" + branch
     except Exception:
         return "https://githubusercontent.com<USER>/<REPO>/main"
 
