@@ -6,5 +6,6 @@ Auto-generated directory of explicit raw URLs for AI session onboarding.
 - **docs/00_MISSION_AND_CHARTER.md**: https://github.com/Donneaux/the_proofs_that_built_math/blob/main/docs/00_MISSION_AND_CHARTER.md
 - **docs/01_SESSION_LOG.md**: https://github.com/Donneaux/the_proofs_that_built_math/blob/main/docs/01_SESSION_LOG.md
 - **docs/02_AI_WORKFLOW_AND_LIMITATIONS.md**: https://github.com/Donneaux/the_proofs_that_built_math/blob/main/docs/02_AI_WORKFLOW_AND_LIMITATIONS.md
+- **docs/03_AUTOMATED_NOTE_CREATION_WORKFLOW.md**: https://github.com/Donneaux/the_proofs_that_built_math/blob/main/docs/03_AUTOMATED_NOTE_CREATION_WORKFLOW.md
 - **scripts/build_manifest.py**: https://github.com/Donneaux/the_proofs_that_built_math/blob/main/scripts/build_manifest.py
 - **scripts/new_note.py**: https://github.com/Donneaux/the_proofs_that_built_math/blob/main/scripts/new_note.py
