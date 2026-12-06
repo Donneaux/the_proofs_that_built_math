@@ -4,9 +4,9 @@ manifest:
 	python3 scripts/build_manifest.py
 
 setup-hooks:
-	printf '#!/bin/sh\npython3 scripts/build_manifest.py\ngit add AI_MANIFEST.md\n' > .git/hooks/pre-commit
+	printf '#!/bin/sh\npython3 scripts/build_manifest.py\ngit add AI_MANIFEST.md "*/MANIFEST.md" 2>/dev/null || true\n' > .git/hooks/pre-commit
 	chmod +x .git/hooks/pre-commit
-	@echo "Pre-commit hook installed."
+	@echo "Pre-commit hook updated to stage AI_MANIFEST.md and all sub-manifests."
 
 note:
 	python3 scripts/new_note.py $(TITLE)
