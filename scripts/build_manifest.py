@@ -27,11 +27,11 @@ def get_raw_base_url() -> str:
         elif "github.com/" in remote:
             repo_path = remote.split("github.com/")[1].removesuffix(".git")
         else:
-            return "https://githubusercontent.com<USER>/<REPO>/main"
+            return "https://githubusercontent.com/<USER>/<REPO>/main"
 
-        return "https://githubusercontent.com" + repo_path + "/" + branch
+        return "https://githubusercontent.com/" + repo_path + "/" + branch
     except Exception:
-        return "https://githubusercontent.com<USER>/<REPO>/main"
+        return "https://githubusercontent.com/<USER>/<REPO>/main"
 
 
 def build_manifest():
