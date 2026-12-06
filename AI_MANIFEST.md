@@ -4,13 +4,13 @@
 ---
 
 ## Directory Sub-Manifests
-- **`docs/MANIFEST.md`**: https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/MANIFEST.md
-- **`docs/notes/MANIFEST.md`**: https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/MANIFEST.md
-- **`scripts/MANIFEST.md`**: https://github.comDonneaux/the_proofs_that_built_math/blob/main/scripts/MANIFEST.md
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/MANIFEST.md
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/MANIFEST.md
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/scripts/MANIFEST.md
 
 ## Root Files
-- **Makefile**: https://github.comDonneaux/the_proofs_that_built_math/blob/main/Makefile
-- **README.md**: https://github.comDonneaux/the_proofs_that_built_math/blob/main/README.md
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/Makefile
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/README.md
 
 ---
 

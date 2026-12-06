@@ -75,7 +75,7 @@ def build_sub_manifests(root: Path, base_url: str) -> list[str]:
                 if fname in IGNORE_FILES or fname.startswith("."):
                     continue
                 rel_path = (Path(sub_root) / fname).relative_to(root).as_posix()
-                rel_entries.append(f"- **{rel_path}**: {base_url}/{rel_path}")
+                rel_entries.append(f"- {base_url}/{rel_path}")
 
         if not rel_entries:
             continue
@@ -101,7 +101,7 @@ def build_sub_manifests(root: Path, base_url: str) -> list[str]:
 
         manifest_file.write_text(content, encoding="utf-8")
         sub_manifest_links.append(
-            f"- **`{rel_dir}/MANIFEST.md`**: {base_url}/{rel_dir}/MANIFEST.md"
+            f"- {base_url}/{rel_dir}/MANIFEST.md"
         )
 
     return sub_manifest_links
@@ -119,7 +119,7 @@ def build_manifest():
     for fname in sorted(os.listdir(root)):
         fpath = root / fname
         if fpath.is_file() and fname not in IGNORE_FILES and not fname.startswith("."):
-            root_entries.append(f"- **{fname}**: {base_url}/{fname}")
+            root_entries.append(f"- {base_url}/{fname}")
 
     # 3. Selectively transclude active context
     charter_path = root / "docs" / "00_MISSION_AND_CHARTER.md"
