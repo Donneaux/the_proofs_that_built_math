@@ -10,6 +10,6 @@
    *(Or run `make manifest` manually anytime to update `AI_MANIFEST.md` with full raw URLs for AI session onboarding.)*
 2. **Core Project Artifacts (`/docs`):**
    - `docs/00_MISSION_AND_CHARTER.md` — Pedagogical rules, tone, and scope.
-   - `docs/01_SESSION_LOG.md` — Running milestone and session handoff log.
+   - `docs/notes/01_SESSION_LOG.md` — Running milestone and session handoff log.
 
 3. DELETE THIS LINE LATER

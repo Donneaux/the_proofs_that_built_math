@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-Creates the next sequentially numbered Markdown note in docs/
-and opens it in $EDITOR (defaulting to vi).
+Creates the next sequentially numbered Markdown note in docs/,
+opens it blank in $EDITOR (defaulting to vi), and stages it with git add.
 """
 
 import os
 import re
 import subprocess
 import sys
-from datetime import date
 from pathlib import Path
 
 
@@ -28,10 +27,9 @@ def slugify(text: str) -> str:
 
 def main():
     root = Path(__file__).resolve().parent.parent
-    docs_dir = root / "docs"
+    docs_dir = root / "docs" / "notes"
     docs_dir.mkdir(exist_ok=True)
 
-    # Accept description from CLI args or prompt interactively
     if len(sys.argv) > 1:
         raw_title = " ".join(sys.argv[1:])
     else:
@@ -46,19 +44,20 @@ def main():
     filename = f"{next_num:02d}_{slug}.md"
     filepath = docs_dir / filename
 
-    header = f"# {raw_title.strip()}\n> **Date:** {date.today().isoformat()}\n\n"
-    filepath.write_text(header, encoding="utf-8")
+    # Create an empty file so the editor starts completely blank
+    filepath.touch()
 
     editor = os.environ.get("EDITOR") or os.environ.get("VISUAL") or "vi"
     subprocess.run([editor, str(filepath)])
 
-    # Check if user actually added content below the header
+    # Delete if left empty; otherwise stage with git add
     final_content = filepath.read_text(encoding="utf-8").strip()
-    if final_content == header.strip():
+    if not final_content:
         filepath.unlink()
         print(f"No content added; removed empty draft {filename}.")
     else:
-        print(f"Saved: docs/{filename}")
+        subprocess.run(["git", "add", str(filepath)], cwd=root, check=False)
+        print(f"Saved and staged: docs/notes/{filename}")
 
 
 if __name__ == "__main__":
