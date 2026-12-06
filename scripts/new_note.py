@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-Creates the next sequentially numbered Markdown note in docs/,
+Usage:
+  python3 scripts/new_note.py <subdir> [title words...]
+Creates the next sequentially numbered Markdown file in docs/<subdir>/,
 opens it blank in $EDITOR (defaulting to vi), and stages it with git add.
 """
 
@@ -11,9 +13,9 @@ import sys
 from pathlib import Path
 
 
-def get_next_number(docs_dir: Path) -> int:
+def get_next_number(target_dir: Path) -> int:
     max_num = -1
-    for f in docs_dir.glob("[0-9][0-9]_*.md"):
+    for f in target_dir.glob("[0-9][0-9]_*.md"):
         match = re.match(r"^(\d+)_", f.name)
         if match:
             max_num = max(max_num, int(match.group(1)))
@@ -22,42 +24,39 @@ def get_next_number(docs_dir: Path) -> int:
 
 def slugify(text: str) -> str:
     cleaned = re.sub(r"[^a-zA-Z0-9]+", "_", text.strip()).strip("_")
-    return cleaned.upper() or "UNTITLED_NOTE"
+    return cleaned.upper() or "UNTITLED"
 
 
 def main():
     root = Path(__file__).resolve().parent.parent
-    docs_dir = root / "docs" / "notes"
-    docs_dir.mkdir(exist_ok=True)
+    subdir = sys.argv[1] if len(sys.argv) > 1 else "notes"
+    target_dir = root / "docs" / subdir
+    target_dir.mkdir(parents=True, exist_ok=True)
 
-    if len(sys.argv) > 1:
-        raw_title = " ".join(sys.argv[1:])
+    if len(sys.argv) > 2:
+        raw_title = " ".join(sys.argv[2:])
     else:
-        raw_title = input("Note description: ").strip()
+        raw_title = input(f"{subdir.capitalize()} description: ").strip()
 
     if not raw_title:
         print("Aborted: No description provided.")
         sys.exit(1)
 
-    next_num = get_next_number(docs_dir)
+    next_num = get_next_number(target_dir)
     slug = slugify(raw_title)
     filename = f"{next_num:02d}_{slug}.md"
-    filepath = docs_dir / filename
+    filepath = target_dir / filename
 
-    # Create an empty file so the editor starts completely blank
     filepath.touch()
-
     editor = os.environ.get("EDITOR") or os.environ.get("VISUAL") or "vi"
     subprocess.run([editor, str(filepath)])
 
-    # Delete if left empty; otherwise stage with git add
-    final_content = filepath.read_text(encoding="utf-8").strip()
-    if not final_content:
+    if not filepath.read_text(encoding="utf-8").strip():
         filepath.unlink()
         print(f"No content added; removed empty draft {filename}.")
     else:
         subprocess.run(["git", "add", str(filepath)], cwd=root, check=False)
-        print(f"Saved and staged: docs/notes/{filename}")
+        print(f"Saved and staged: docs/{subdir}/{filename}")
 
 
 if __name__ == "__main__":
