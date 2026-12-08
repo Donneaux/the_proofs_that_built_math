@@ -6,10 +6,35 @@
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/03_AUTOMATED_NOTE_CREATION_WORKFLOW.md
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/04_WORKFLOW_REFINEMENTS_AND_MANIFEST_ARCHITECTURE.md
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/05_12_8.md
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/06_MAKEFILE_HOOKS_AND_CLEAN.md
 
 ---
 
 ## Recent Notes (Transcluded)
+
+### File: `docs/notes/06_MAKEFILE_HOOKS_AND_CLEAN.md`
+
+# Session 3: Unified Makefile Hook Automation & Clean Targets
+
+**Date:** 2026-12-08
+
+## Purpose
+Summarizes the consolidation of Git hook management (`setup-hooks`), self-healing hook logic in `scripts/new_note.py`, and the implementation of `make clean` and `make distclean` targets.
+
+## 1. Unified Hook Wiring & Self-Healing Setup
+* **`Makefile` Hook Target (`setup-hooks`):** Combined duplicate targets into an idempotent rule preserving `pre-commit` auto-staging for manifest files while symlinking `.git/hooks/prepare-commit-msg`.
+* **Automatic Prerequisites:** Linked `setup-hooks` to `make note` and `make blueprint` for automatic initialization on clone.
+* **Script-Level Self-Wiring (`scripts/new_note.py`):** Added `ensure_git_hooks()` to verify executable permissions (`chmod +x`) and create missing `.git/hooks/` symlinks.
+* **Priority Header Ordering (`scripts/prepare_commit_msg.py`):** Improved multi-file commit header detection to assign descriptive conventional headers instead of defaulting to `chore:`.
+
+## 2. Build Hygiene (`make clean` & `make distclean`)
+* **`make clean`:** Purges generated manifests, Python bytecode, system clutter (`.DS_Store`, swap files), and LaTeX compilation intermediates (`.aux`, `.log`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`) while preserving `.tex` sources and `.pdf` outputs.
+* **`make distclean`:** Extends `clean` to also remove compiled `.pdf` files.
+
+## 3. Next Steps
+1. Save and commit the Chapter 0–1 foundations blueprint (`make blueprint TITLE="01_CH0_CH1_FOUNDATIONS_BLUEPRINT"`).
+2. Finalize architectural decisions in `docs/00_MISSION_AND_CHARTER.md` regarding $\mathbb{R}$ construction and the analytical pathway to $\exp(z)$, $\cos(x)$, $\sin(x)$, and Euler's formula.
+3. Draft the complete **Master Chapter & Dependency Map** (`docs/03_DEPENDENCY_MAP.md`) through Chapter 8.
 
 ### File: `docs/notes/05_12_8.md`
 
@@ -37,30 +62,3 @@ This note records the resolution of the foundational architecture for Chapters 0
    * Construction of $\mathbb{R}$ (Dedekind cuts vs. Cauchy sequences of $\mathbb{Q}$).
    * Analytical pathway to $\exp(z)$, $\cos(x)$, $\sin(x)$, and Euler's formula (Power series + Cauchy product vs. ODE uniqueness $y'' + y = 0$).
 3. Draft the complete **Master Chapter & Dependency Map** (`docs/03_DEPENDENCY_MAP.md`) through Chapter 8.
-
-### File: `docs/notes/04_WORKFLOW_REFINEMENTS_AND_MANIFEST_ARCHITECTURE.md`
-
-# Workflow Refinements and Manifest Architecture
-> **Date:** 2026-12-06
-
-## Purpose
-This note records the iterative improvements made to the repository's note-taking and AI-onboarding scripts during Session 1 so the tooling remains effortless for human authors and unambiguous for AI assistants.
-
----
-
-## 1. Note Script Refinements (`scripts/new_note.py`)
-* **Blank-Slate Editor Launch:** Removed pre-populated title and date lines so `make note` opens a completely empty file in `$EDITOR` (`vi`), allowing clean copy-pasting of formatted Markdown blocks without manual cleanup.
-* **Empty-Draft Guard:** If the editor is closed with no non-whitespace content, the temporary file is automatically deleted.
-* **Automatic Git Staging:** Upon saving a non-empty note, the script automatically executes `git add` on the new file so it is ready for commit without extra commands.
-
-## 2. Directory Organization (`docs/notes/`)
-* **Separation of Charter and Logs:** Kept `docs/00_MISSION_AND_CHARTER.md` as the sole top-level permanent reference inside `docs/`, while migrating all sequentially numbered logs and notes (`01_*` and higher) into `docs/notes/`.
-* **Updated Tool Paths:** Pointed `scripts/new_note.py` to generate files inside `docs/notes/` and updated `scripts/build_manifest.py` and `README.md` to match.
-
-## 3. Hierarchical Manifests & Selective Transclusion (`scripts/build_manifest.py`)
-* **Per-Directory `MANIFEST.md` Files:** Upgraded the manifest builder to generate a local `MANIFEST.md` inside every active subdirectory (`docs/`, `docs/notes/`, `scripts/`, and `chapters/` once populated) so context can be loaded modularly as the manuscript grows.
-* **Selective Transclusion into Root `AI_MANIFEST.md`:** Configured the root manifest to link to all directory sub-manifests while embedding only the active startup context:
-  1. The full Project Charter (`docs/00_MISSION_AND_CHARTER.md`).
-  2. The Current Project Snapshot and latest entry from `docs/notes/01_SESSION_LOG.md`.
-  3. The highest-numbered note in `docs/notes/`.
-* **Bare URL Lists:** Removed redundant `- **filename**: url` prefixes in manifest lists in favor of clean, bare bulleted URLs to eliminate visual clutter and unnecessary tokens.
