@@ -5,7 +5,7 @@ manifest:
 
 setup-hooks:
 	@rm -f .git/hooks/pre-commit
-	@printf '#!/bin/sh\npython3 scripts/build_manifest.py\ngit add AI_MANIFEST.md "*/MANIFEST.md" 2>/dev/null || true\n' > .git/hooks/pre-commit
+	@printf '#!/bin/sh\nset -e\npython3 scripts/build_manifest.py\ngit add AI_MANIFEST.md "*/MANIFEST.md" 2>/dev/null || true\n' > .git/hooks/pre-commit
 	@chmod +x .git/hooks/pre-commit scripts/build_manifest.py scripts/prepare_commit_msg.py
 	@ln -sf ../../scripts/prepare_commit_msg.py .git/hooks/prepare-commit-msg
 	@echo "✅ Git hooks installed (pre-commit & prepare-commit-msg)."

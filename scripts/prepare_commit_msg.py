@@ -11,6 +11,19 @@ import subprocess
 import sys
 from pathlib import Path
 
+def is_allow_empty() -> bool:
+    """Check if the parent `git commit` command explicitly passed --allow-empty."""
+    try:
+        ppid = str(os.getppid())
+        result = subprocess.run(
+            ["ps", "-o", "args=", "-p", ppid],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return "--allow-empty" in result.stdout.split()
+    except OSError:
+        return False
 
 def get_staged_changes() -> list[tuple[str, str]]:
     """Return a list of (status, filepath) tuples for staged files."""
@@ -147,7 +160,10 @@ def main() -> None:
 
     changes = get_staged_changes()
     if not changes:
-        sys.exit(0)
+        if is_allow_empty():
+            sys.exit(0)
+        print("⚠️  No net changes to commit (index matches HEAD). Aborting.", file=sys.stderr)
+        sys.exit(1)
 
     header = suggest_header(changes)
     existing_content = commit_msg_file.read_text(encoding="utf-8")
