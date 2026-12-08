@@ -7,10 +7,36 @@
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/04_WORKFLOW_REFINEMENTS_AND_MANIFEST_ARCHITECTURE.md
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/05_12_8.md
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/06_MAKEFILE_HOOKS_AND_CLEAN.md
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/07_HOOK_GUARDS_AND_VERIFICATION.md
 
 ---
 
 ## Recent Notes (Transcluded)
+
+### File: `docs/notes/07_HOOK_GUARDS_AND_VERIFICATION.md`
+
+# Session 4: Hook Safeguards, Build Cleanup & End-to-End Verification
+
+**Date:** 2026-12-08
+
+## Purpose
+This note records the hardening of the repository's Git hook pipeline against symlink collisions, silent build failures, and accidental zero-diff commits, alongside full end-to-end verification.
+
+## 1. Hook Safeguards & Build Hygiene
+* **Symlink Collision Fix (`Makefile`):** Added `@rm -f .git/hooks/pre-commit` before writing the shell wrapper to prevent overwriting `scripts/build_manifest.py` via stale symlinks.
+* **Fail-Fast `pre-commit` (`set -e`):** Enabled `set -e` in `.git/hooks/pre-commit` so script exceptions immediately abort commits.
+* **No-Op Commit Guard (`scripts/prepare_commit_msg.py`):** Added an empty-diff check (`if not changes:`) to abort zero-diff commits while allowing intentional `--allow-empty` and `--amend` operations.
+* **Manifest Filtering & Multi-File Priority:** Updated `prepare_commit_msg.py` to ignore `MANIFEST.md` and `AI_MANIFEST.md` when inferring intent, prioritizing `chapters` > `blueprints` > `notes` + `tooling`.
+* **Clean Targets (`make clean` & `make distclean`):** Finalized recursive cleanup rules for generated manifests, LaTeX auxiliary files, bytecode, and clutter.
+
+## 2. End-to-End Verification
+* Verified the full round-trip sequence (`make clean; git commit -a`), confirming hook installation, manifest purging, autonomous regeneration, and clean abort of zero-diff commits.
+
+## 3. Next Steps (Start Here Next Session)
+1. Push local commits to `origin/main` (`git push`).
+2. Save the Chapter 0–1 foundations blueprint (`make blueprint TITLE="01_CH0_CH1_FOUNDATIONS_BLUEPRINT"`).
+3. Lock in the remaining architectural decisions in `docs/00_MISSION_AND_CHARTER.md` (construction of $\mathbb{R}$ and analytical pathway for Euler's formula).
+4. Draft the complete **Master Chapter & Dependency Map** (`docs/03_DEPENDENCY_MAP.md`) through Chapter 8.
 
 ### File: `docs/notes/06_MAKEFILE_HOOKS_AND_CLEAN.md`
 
@@ -34,31 +60,4 @@ Summarizes the consolidation of Git hook management (`setup-hooks`), self-healin
 ## 3. Next Steps
 1. Save and commit the Chapter 0–1 foundations blueprint (`make blueprint TITLE="01_CH0_CH1_FOUNDATIONS_BLUEPRINT"`).
 2. Finalize architectural decisions in `docs/00_MISSION_AND_CHARTER.md` regarding $\mathbb{R}$ construction and the analytical pathway to $\exp(z)$, $\cos(x)$, $\sin(x)$, and Euler's formula.
-3. Draft the complete **Master Chapter & Dependency Map** (`docs/03_DEPENDENCY_MAP.md`) through Chapter 8.
-
-### File: `docs/notes/05_12_8.md`
-
-# Session 2: Foundational Architecture (Ch 0–1) & Smart Git Commit Tooling
-
-**Date:** 2026-12-08
-
-## Purpose
-This note records the resolution of the foundational architecture for Chapters 0 and 1 (using a minimalist "dehydrated" ZF bedrock to construct Von Neumann's $\omega$ and certify Peano's axioms) alongside the addition of automated commit-message generation to the repository's Git workflow.
-
-## 1. Foundational Architecture Locked In (Chapters 0 & 1)
-* **Decision 3 Resolved (Include Chapter 0):** Adopted a ground-up, zero-circularity entry path starting from formal first-order set theory rather than treating Peano's axioms or naive sets as ungrounded primitives.
-* **Dehydrated ZF Bedrock (6 Irreducible Axioms):** Established that only **Extensionality, Union, Power Set, Infinity, Replacement, and Foundation** are required to construct $\omega$ and verify arithmetic (omitting the Axiom of Choice, which is never needed to construct $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R},$ or $\mathbb{C}$).
-* **Derived Set Operations:** Structured Section 0.3 to recover **Specification**, **Empty Set ($\emptyset$)**, and **Pairing ($\{a, b\}$)** strictly as theorems from the six core axioms.
-* **The Abstraction Barrier ($\mathbb{N} := \omega$):** Designed Chapter 1 to motivate Peano's five axioms (P1–P5) as an interface specification, prove that the minimal inductive set $\omega$ satisfies all five as theorems, and declare $\mathbb{N} := \omega$—forbidding any subsequent chapter from inspecting the internal set-membership structure of natural numbers.
-* **Artifact Created:** Drafted the dependency-tagged blueprint for Chapters 0 and 1 (`docs/blueprints/01_CH0_CH1_FOUNDATIONS_BLUEPRINT.md`).
-
-## 2. Git Workflow Automation (`prepare-commit-msg`)
-* **Smart Commit Header Generator (`scripts/prepare_commit_msg.py`):** Added a zero-dependency Python hook that inspects `git diff --cached --name-status` during a plain `git commit`, filters out auto-generated `MANIFEST.md` updates, reads Markdown H1 titles when available, and prepopulates a conventional commit header (`feat(chXX):`, `docs(blueprint):`, `docs(notes):`, `build(tooling):`) above Git's comment block.
-* **Makefile Integration:** Wired `.git/hooks/prepare-commit-msg` via symlink (`ln -sf`) alongside the existing `pre-commit` manifest hook so repository automation stays tracked and reproducible.
-
-## 3. Next Steps
-1. Verify the `prepare-commit-msg` hook and manifest generation by committing this session note and the Chapter 0–1 blueprint.
-2. Lock in the remaining two architectural decisions in `docs/00_MISSION_AND_CHARTER.md`:
-   * Construction of $\mathbb{R}$ (Dedekind cuts vs. Cauchy sequences of $\mathbb{Q}$).
-   * Analytical pathway to $\exp(z)$, $\cos(x)$, $\sin(x)$, and Euler's formula (Power series + Cauchy product vs. ODE uniqueness $y'' + y = 0$).
 3. Draft the complete **Master Chapter & Dependency Map** (`docs/03_DEPENDENCY_MAP.md`) through Chapter 8.
