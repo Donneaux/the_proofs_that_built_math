@@ -5,10 +5,38 @@
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/02_AI_WORKFLOW_AND_LIMITATIONS.md
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/03_AUTOMATED_NOTE_CREATION_WORKFLOW.md
 - https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/04_WORKFLOW_REFINEMENTS_AND_MANIFEST_ARCHITECTURE.md
+- https://github.comDonneaux/the_proofs_that_built_math/blob/main/docs/notes/05_12_8.md
 
 ---
 
 ## Recent Notes (Transcluded)
+
+### File: `docs/notes/05_12_8.md`
+
+# Session 2: Foundational Architecture (Ch 0–1) & Smart Git Commit Tooling
+
+**Date:** 2026-12-08
+
+## Purpose
+This note records the resolution of the foundational architecture for Chapters 0 and 1 (using a minimalist "dehydrated" ZF bedrock to construct Von Neumann's $\omega$ and certify Peano's axioms) alongside the addition of automated commit-message generation to the repository's Git workflow.
+
+## 1. Foundational Architecture Locked In (Chapters 0 & 1)
+* **Decision 3 Resolved (Include Chapter 0):** Adopted a ground-up, zero-circularity entry path starting from formal first-order set theory rather than treating Peano's axioms or naive sets as ungrounded primitives.
+* **Dehydrated ZF Bedrock (6 Irreducible Axioms):** Established that only **Extensionality, Union, Power Set, Infinity, Replacement, and Foundation** are required to construct $\omega$ and verify arithmetic (omitting the Axiom of Choice, which is never needed to construct $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R},$ or $\mathbb{C}$).
+* **Derived Set Operations:** Structured Section 0.3 to recover **Specification**, **Empty Set ($\emptyset$)**, and **Pairing ($\{a, b\}$)** strictly as theorems from the six core axioms.
+* **The Abstraction Barrier ($\mathbb{N} := \omega$):** Designed Chapter 1 to motivate Peano's five axioms (P1–P5) as an interface specification, prove that the minimal inductive set $\omega$ satisfies all five as theorems, and declare $\mathbb{N} := \omega$—forbidding any subsequent chapter from inspecting the internal set-membership structure of natural numbers.
+* **Artifact Created:** Drafted the dependency-tagged blueprint for Chapters 0 and 1 (`docs/blueprints/01_CH0_CH1_FOUNDATIONS_BLUEPRINT.md`).
+
+## 2. Git Workflow Automation (`prepare-commit-msg`)
+* **Smart Commit Header Generator (`scripts/prepare_commit_msg.py`):** Added a zero-dependency Python hook that inspects `git diff --cached --name-status` during a plain `git commit`, filters out auto-generated `MANIFEST.md` updates, reads Markdown H1 titles when available, and prepopulates a conventional commit header (`feat(chXX):`, `docs(blueprint):`, `docs(notes):`, `build(tooling):`) above Git's comment block.
+* **Makefile Integration:** Wired `.git/hooks/prepare-commit-msg` via symlink (`ln -sf`) alongside the existing `pre-commit` manifest hook so repository automation stays tracked and reproducible.
+
+## 3. Next Steps
+1. Verify the `prepare-commit-msg` hook and manifest generation by committing this session note and the Chapter 0–1 blueprint.
+2. Lock in the remaining two architectural decisions in `docs/00_MISSION_AND_CHARTER.md`:
+   * Construction of $\mathbb{R}$ (Dedekind cuts vs. Cauchy sequences of $\mathbb{Q}$).
+   * Analytical pathway to $\exp(z)$, $\cos(x)$, $\sin(x)$, and Euler's formula (Power series + Cauchy product vs. ODE uniqueness $y'' + y = 0$).
+3. Draft the complete **Master Chapter & Dependency Map** (`docs/03_DEPENDENCY_MAP.md`) through Chapter 8.
 
 ### File: `docs/notes/04_WORKFLOW_REFINEMENTS_AND_MANIFEST_ARCHITECTURE.md`
 
@@ -36,33 +64,3 @@ This note records the iterative improvements made to the repository's note-takin
   2. The Current Project Snapshot and latest entry from `docs/notes/01_SESSION_LOG.md`.
   3. The highest-numbered note in `docs/notes/`.
 * **Bare URL Lists:** Removed redundant `- **filename**: url` prefixes in manifest lists in favor of clean, bare bulleted URLs to eliminate visual clutter and unnecessary tokens.
-
-### File: `docs/notes/03_AUTOMATED_NOTE_CREATION_WORKFLOW.md`
-
-## Purpose
-As *The Proofs That Built Math* grows across dozens of writing sessions, project decisions, architectural roadblocks, and proof-design notes need to be captured cleanly without friction. Manually checking `docs/` to figure out the next sequential filename (`03_...`, `04_...`) adds unnecessary overhead.
-
-`scripts/new_note.py` (invoked via `make note`) automates sequential numbering, formatting, and editor launching so taking project notes is effortless.
-
----
-
-## How It Works
-1. **Automatic Sequential Numbering:** Scans `docs/` for all existing files matching `NN_*.md`, finds the highest two-digit prefix, and increments it by `1` (zero-padded to two digits, e.g., `03_`).
-2. **Filename Normalization:** Converts the plain-English description into clean `UPPER_SNAKE_CASE` (e.g., `"Automated Note Creation Workflow"` becomes `docs/03_AUTOMATED_NOTE_CREATION_WORKFLOW.md`).
-3. **Pre-Populated Header & Editor Launch:** Writes a standard Markdown title and ISO date header (`YYYY-MM-DD`) to the new file, then launches `$EDITOR` (falling back to `$VISUAL`, then `vi`) so the note body can be pasted or drafted immediately.
-4. **Empty-Draft Cleanup:** If the editor is closed without adding any text below the generated header, the script automatically deletes the blank draft so the repository never accumulates empty placeholder files.
-5. **Manifest Integration:** On the next `git commit`, the repository's `pre-commit` hook runs `scripts/build_manifest.py` and automatically indexes the new note in `AI_MANIFEST.md`.
-
----
-
-## Usage
-* **Interactive Mode:**
-  ```bash
-  make note
-  ```
-  Prompts for `Note description:`, creates the next numbered `.md` file in `docs/`, and opens your default editor.
-* **Direct CLI Mode:**
-  ```bash
-  make note TITLE="Dependency Map"
-  ```
-  Skips the prompt and immediately creates and opens `docs/NN_DEPENDENCY_MAP.md`.

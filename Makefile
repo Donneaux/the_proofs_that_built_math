@@ -13,3 +13,8 @@ note:
 
 blueprint:
 	python3 scripts/new_note.py blueprints $(TITLE)
+
+hooks:
+	ln -sf ../../scripts/build_manifest.py .git/hooks/pre-commit
+	ln -sf ../../scripts/prepare_commit_msg.py .git/hooks/prepare-commit-msg
+
